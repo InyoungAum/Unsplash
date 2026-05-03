@@ -20,4 +20,9 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "unsplash"
+
 include(":app")
+include(":core")
+include(":domain-list")
+include(":data-list")
+include(":presentation-list")
