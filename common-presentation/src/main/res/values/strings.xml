@@ -1,6 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Errors -->
     <string name="error_network">일시적인 네트워크 오류</string>
     <string name="error_unknown">일시적인 오류가 발생했습니다</string>
     <string name="action_retry">다시 시도</string>
+
+    <!-- Common content descriptions -->
+    <string name="cd_back">Back</string>
+    <string name="cd_liked">Liked</string>
+    <string name="cd_not_liked">Not liked</string>
+    <string name="cd_like">Like</string>
+    <string name="cd_unlike">Unlike</string>
+    <string name="cd_liked_photos">Liked photos</string>
+
+    <!-- List screen -->
+    <string name="list_title">Photos</string>
+    <string name="liked_title">Liked</string>
+    <string name="liked_empty">No liked photos yet</string>
+
+    <!-- Photo list item -->
+    <string name="item_untitled">Untitled</string>
+    <string name="item_author_label">by %1$s</string>
+
+    <!-- Detail screen sections -->
+    <string name="detail_section_exif">EXIF</string>
+    <string name="detail_section_location">Location</string>
+    <string name="detail_section_tags">Tags</string>
+    <string name="detail_stat_views">Views</string>
+    <string name="detail_stat_downloads">Downloads</string>
+    <string name="detail_stat_likes">Likes</string>
+    <string name="detail_exif_make">Make</string>
+    <string name="detail_exif_model">Model</string>
+    <string name="detail_exif_exposure">Exposure</string>
+    <string name="detail_exif_aperture">Aperture</string>
+    <string name="detail_exif_focal_length">Focal length</string>
+    <string name="detail_exif_iso">ISO</string>
+    <string name="detail_location_name">Name</string>
+    <string name="detail_location_city">City</string>
+    <string name="detail_location_country">Country</string>
+    <string name="detail_location_coords">Coords</string>
 </resources>

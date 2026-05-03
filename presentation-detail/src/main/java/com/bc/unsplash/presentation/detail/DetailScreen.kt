@@ -82,7 +82,7 @@ internal fun DetailScreen(
                     IconButton(onClick = { handleAction(DetailUiAction.Back) }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.cd_back)
                         )
                     }
                 },
@@ -93,7 +93,9 @@ internal fun DetailScreen(
                     ) {
                         Icon(
                             imageVector = if (state.isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                            contentDescription = if (state.isLiked) "Unlike" else "Like",
+                            contentDescription = stringResource(
+                                if (state.isLiked) R.string.cd_unlike else R.string.cd_like
+                            ),
                             tint = if (state.isLiked) Color.Red else androidx.compose.material3.LocalContentColor.current
                         )
                     }
@@ -144,25 +146,25 @@ private fun DetailContent(photo: PhotoDetail) {
 
             HorizontalDivider()
 
-            StatRow("Views", photo.views.toString())
-            StatRow("Downloads", photo.downloads.toString())
-            StatRow("Likes", photo.likes.toString())
+            StatRow(stringResource(R.string.detail_stat_views), photo.views.toString())
+            StatRow(stringResource(R.string.detail_stat_downloads), photo.downloads.toString())
+            StatRow(stringResource(R.string.detail_stat_likes), photo.likes.toString())
 
             photo.exif?.let {
                 HorizontalDivider()
-                Text(text = "EXIF", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.detail_section_exif), fontWeight = FontWeight.Bold)
                 ExifSection(it)
             }
 
             photo.location?.let {
                 HorizontalDivider()
-                Text(text = "Location", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.detail_section_location), fontWeight = FontWeight.Bold)
                 LocationSection(it)
             }
 
             if (photo.tags.isNotEmpty()) {
                 HorizontalDivider()
-                Text(text = "Tags", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.detail_section_tags), fontWeight = FontWeight.Bold)
                 Text(text = photo.tags.joinToString(", "))
             }
 
@@ -181,23 +183,23 @@ private fun StatRow(label: String, value: String) {
 
 @Composable
 private fun ExifSection(exif: PhotoExif) {
-    exif.make?.let { StatRow("Make", it) }
-    exif.model?.let { StatRow("Model", it) }
-    exif.exposureTime?.let { StatRow("Exposure", it) }
-    exif.aperture?.let { StatRow("Aperture", it) }
-    exif.focalLength?.let { StatRow("Focal length", it) }
-    exif.iso?.let { StatRow("ISO", it.toString()) }
+    exif.make?.let { StatRow(stringResource(R.string.detail_exif_make), it) }
+    exif.model?.let { StatRow(stringResource(R.string.detail_exif_model), it) }
+    exif.exposureTime?.let { StatRow(stringResource(R.string.detail_exif_exposure), it) }
+    exif.aperture?.let { StatRow(stringResource(R.string.detail_exif_aperture), it) }
+    exif.focalLength?.let { StatRow(stringResource(R.string.detail_exif_focal_length), it) }
+    exif.iso?.let { StatRow(stringResource(R.string.detail_exif_iso), it.toString()) }
 }
 
 @Composable
 private fun LocationSection(location: PhotoLocation) {
-    location.name?.let { StatRow("Name", it) }
-    location.city?.let { StatRow("City", it) }
-    location.country?.let { StatRow("Country", it) }
+    location.name?.let { StatRow(stringResource(R.string.detail_location_name), it) }
+    location.city?.let { StatRow(stringResource(R.string.detail_location_city), it) }
+    location.country?.let { StatRow(stringResource(R.string.detail_location_country), it) }
     val lat = location.latitude
     val lng = location.longitude
     if (lat != null && lng != null) {
-        StatRow("Coords", "$lat, $lng")
+        StatRow(stringResource(R.string.detail_location_coords), "$lat, $lng")
     }
 }
 

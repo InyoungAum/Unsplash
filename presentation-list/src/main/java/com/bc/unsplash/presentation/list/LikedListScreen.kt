@@ -17,8 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bc.unsplash.common.presentation.R
 import com.bc.unsplash.common.presentation.component.PhotoListItem
 import com.bc.unsplash.common.presentation.mapper.toListItem
 
@@ -35,12 +37,12 @@ internal fun LikedListScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text("Liked") },
+                title = { Text(stringResource(R.string.liked_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onAction(LikedListUiAction.Back) }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.cd_back)
                         )
                     }
                 }
@@ -54,7 +56,7 @@ internal fun LikedListScreen(
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "No liked photos yet")
+                Text(text = stringResource(R.string.liked_empty))
             }
         } else {
             LazyColumn(

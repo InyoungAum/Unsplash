@@ -19,10 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.bc.unsplash.common.presentation.R
 import com.bc.unsplash.common.presentation.model.PhotoListItemUiModel
 
 @Composable
@@ -52,20 +54,22 @@ fun PhotoListItem(
         ) {
             Icon(
                 imageVector = if (item.isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                contentDescription = if (item.isLiked) "Liked" else "Not liked",
+                contentDescription = stringResource(
+                    if (item.isLiked) R.string.cd_liked else R.string.cd_not_liked
+                ),
                 tint = if (item.isLiked) Color.Red else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = item.description ?: "Untitled",
+                    text = item.description ?: stringResource(R.string.item_untitled),
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "by ${item.authorName}",
+                    text = stringResource(R.string.item_author_label, item.authorName),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,6 +27,7 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import com.bc.unsplash.common.domain.error.toDomainError
+import com.bc.unsplash.common.presentation.R
 import com.bc.unsplash.common.presentation.component.PhotoListItem
 import com.bc.unsplash.common.presentation.error.domainErrorText
 import com.bc.unsplash.common.presentation.model.PhotoListItemUiModel
@@ -45,12 +47,12 @@ internal fun ListScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text("Photos") },
+                title = { Text(stringResource(R.string.list_title)) },
                 actions = {
                     IconButton(onClick = { onAction(ListUiAction.LikedListClick) }) {
                         Icon(
                             imageVector = Icons.Filled.Favorite,
-                            contentDescription = "Liked photos"
+                            contentDescription = stringResource(R.string.cd_liked_photos)
                         )
                     }
                 }
