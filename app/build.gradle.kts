@@ -45,6 +45,9 @@ dependencies {
     implementation(project(":domain-list"))
     implementation(project(":data-list"))
     implementation(project(":presentation-list"))
+    implementation(project(":domain-detail"))
+    implementation(project(":data-detail"))
+    implementation(project(":presentation-detail"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

@@ -29,6 +29,7 @@ android {
 dependencies {
     implementation(project(":core"))
     implementation(project(":domain-list"))
+    implementation(project(":presentation-detail"))
 
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

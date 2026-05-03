@@ -1,5 +1,6 @@
 package com.bc.unsplash.presentation.list
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,6 +25,7 @@ import com.bc.unsplash.domain.list.model.Photo
 @Composable
 internal fun ListScreen(
     modifier: Modifier = Modifier,
+    onPhotoClick: (String) -> Unit,
     viewModel: ListViewModel = hiltViewModel()
 ) {
     val photos: LazyPagingItems<Photo> = viewModel.photos.collectAsLazyPagingItems()
@@ -34,7 +36,7 @@ internal fun ListScreen(
             key = photos.itemKey { it.id }
         ) { index ->
             val photo = photos[index] ?: return@items
-            PhotoItem(photo = photo)
+            PhotoItem(photo = photo, onClick = { onPhotoClick(photo.id) })
         }
 
         when (val appendState = photos.loadState.append) {
@@ -52,7 +54,7 @@ internal fun ListScreen(
 }
 
 @Composable
-private fun PhotoItem(photo: Photo) {
+private fun PhotoItem(photo: Photo, onClick: () -> Unit) {
     val ratio = (photo.width.toFloat() / photo.height.toFloat()).coerceAtLeast(0.1f)
     AsyncImage(
         model = photo.urls.regular,
@@ -60,6 +62,7 @@ private fun PhotoItem(photo: Photo) {
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(ratio)
+            .clickable(onClick = onClick)
     )
 }
 
