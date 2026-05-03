@@ -12,15 +12,21 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-internal sealed interface DetailUiState {
-    data object Loading : DetailUiState
-    data class Success(val photo: PhotoDetail) : DetailUiState
-    data class Error(val message: String?) : DetailUiState
+internal data class DetailUiState(
+    val content: Content = Content.Loading,
+    val isLiked: Boolean = false,
+    val likeInFlight: Boolean = false
+) {
+    sealed interface Content {
+        data object Loading : Content
+        data class Success(val photo: PhotoDetail) : Content
+        data class Error(val message: String?) : Content
+    }
 }
 
 @HiltViewModel
@@ -36,14 +42,16 @@ internal class DetailViewModel @Inject constructor(
         "DetailActivity must be started with EXTRA_PHOTO_ID"
     }
 
-    private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
-    val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
-
-    val isLiked: StateFlow<Boolean> = observeIsLikedUseCase(photoId)
+    private val _content = MutableStateFlow<DetailUiState.Content>(DetailUiState.Content.Loading)
+    private val _likeInFlight = MutableStateFlow(false)
+    private val isLikedFlow: StateFlow<Boolean> = observeIsLikedUseCase(photoId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-    private val _likeInFlight = MutableStateFlow(false)
-    val likeInFlight: StateFlow<Boolean> = _likeInFlight.asStateFlow()
+    val uiState: StateFlow<DetailUiState> = combine(
+        _content, isLikedFlow, _likeInFlight
+    ) { content, isLiked, inFlight ->
+        DetailUiState(content = content, isLiked = isLiked, likeInFlight = inFlight)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DetailUiState())
 
     init {
         load()
@@ -54,13 +62,13 @@ internal class DetailViewModel @Inject constructor(
     }
 
     fun toggleLike() {
-        val current = _uiState.value as? DetailUiState.Success ?: return
+        val current = _content.value as? DetailUiState.Content.Success ?: return
         if (_likeInFlight.value) return
 
         viewModelScope.launch {
             _likeInFlight.value = true
             try {
-                if (isLiked.value) {
+                if (isLikedFlow.value) {
                     unlikePhotoUseCase(current.photo.id)
                 } else {
                     likePhotoUseCase(current.photo)
@@ -74,12 +82,12 @@ internal class DetailViewModel @Inject constructor(
     }
 
     private fun load() {
-        _uiState.value = DetailUiState.Loading
+        _content.value = DetailUiState.Content.Loading
         viewModelScope.launch {
-            _uiState.value = try {
-                DetailUiState.Success(getPhotoDetailUseCase(photoId))
+            _content.value = try {
+                DetailUiState.Content.Success(getPhotoDetailUseCase(photoId))
             } catch (e: Exception) {
-                DetailUiState.Error(e.message)
+                DetailUiState.Content.Error(e.message)
             }
         }
     }

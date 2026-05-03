@@ -46,8 +46,6 @@ internal fun DetailScreen(
     viewModel: DetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val isLiked by viewModel.isLiked.collectAsStateWithLifecycle()
-    val likeInFlight by viewModel.likeInFlight.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -65,12 +63,12 @@ internal fun DetailScreen(
                 actions = {
                     IconButton(
                         onClick = viewModel::toggleLike,
-                        enabled = !likeInFlight && state is DetailUiState.Success
+                        enabled = !state.likeInFlight && state.content is DetailUiState.Content.Success
                     ) {
                         Icon(
-                            imageVector = if (isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                            contentDescription = if (isLiked) "Unlike" else "Like",
-                            tint = if (isLiked) Color.Red else androidx.compose.material3.LocalContentColor.current
+                            imageVector = if (state.isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            contentDescription = if (state.isLiked) "Unlike" else "Like",
+                            tint = if (state.isLiked) Color.Red else androidx.compose.material3.LocalContentColor.current
                         )
                     }
                 }
@@ -82,10 +80,10 @@ internal fun DetailScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            when (val s = state) {
-                DetailUiState.Loading -> CenteredProgress()
-                is DetailUiState.Error -> ErrorContent(message = s.message, onRetry = viewModel::retry)
-                is DetailUiState.Success -> DetailContent(photo = s.photo)
+            when (val content = state.content) {
+                DetailUiState.Content.Loading -> CenteredProgress()
+                is DetailUiState.Content.Error -> ErrorContent(message = content.message, onRetry = viewModel::retry)
+                is DetailUiState.Content.Success -> DetailContent(photo = content.photo)
             }
         }
     }
