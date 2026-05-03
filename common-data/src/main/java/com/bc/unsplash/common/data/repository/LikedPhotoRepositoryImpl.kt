@@ -9,8 +9,10 @@ import com.bc.unsplash.common.data.mapper.toPhotoDetail
 import com.bc.unsplash.common.domain.model.LikedPhoto
 import com.bc.unsplash.common.domain.model.PhotoDetail
 import com.bc.unsplash.common.domain.repository.LikedPhotoRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 internal class LikedPhotoRepositoryImpl @Inject constructor(
@@ -22,7 +24,19 @@ internal class LikedPhotoRepositoryImpl @Inject constructor(
     override suspend fun like(detail: PhotoDetail) {
         val downloadUrl = downloadApi.getDownloadLink(detail.id).url
         val localPath = imageDownloader.download(downloadUrl, detail.id)
-        dao.insert(detail.toLikedEntity(localImagePath = localPath, likedAt = System.currentTimeMillis()))
+        try {
+            withContext(NonCancellable) {
+                dao.insert(
+                    detail.toLikedEntity(
+                        localImagePath = localPath,
+                        likedAt = System.currentTimeMillis()
+                    )
+                )
+            }
+        } catch (t: Throwable) {
+            imageDownloader.delete(localPath)
+            throw t
+        }
     }
 
     override suspend fun unlike(id: String) {

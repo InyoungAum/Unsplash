@@ -19,16 +19,20 @@ internal class ImageDownloader @Inject constructor(
     suspend fun download(url: String, photoId: String): String = withContext(Dispatchers.IO) {
         val dir = File(context.filesDir, LIKED_PHOTOS_DIR).apply { if (!exists()) mkdirs() }
         val file = File(dir, "$photoId.jpg")
-
-        val request = Request.Builder().url(url).build()
-        okHttpClient.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) {
-                throw IOException("Image download failed: HTTP ${response.code}")
+        try {
+            val request = Request.Builder().url(url).build()
+            okHttpClient.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) {
+                    throw IOException("Image download failed: HTTP ${response.code}")
+                }
+                val body = response.body ?: throw IOException("Image download failed: empty body")
+                file.outputStream().use { out -> body.byteStream().copyTo(out) }
             }
-            val body = response.body ?: throw IOException("Image download failed: empty body")
-            file.outputStream().use { out -> body.byteStream().copyTo(out) }
+            file.absolutePath
+        } catch (t: Throwable) {
+            file.delete()
+            throw t
         }
-        file.absolutePath
     }
 
     fun delete(path: String) {
