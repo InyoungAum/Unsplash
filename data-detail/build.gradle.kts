@@ -25,13 +25,10 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":common-domain"))
     implementation(project(":domain-detail"))
 
     implementation(libs.kotlinx.serialization.json)
-
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

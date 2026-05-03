@@ -11,4 +11,8 @@ internal abstract class ListNavigationModule {
     @Binds
     @ListNavigatorQualifier
     abstract fun bindListNavigator(impl: ListNavigatorImpl): ListNavigator
+
+    @Binds
+    @LikedListNavigatorQualifier
+    abstract fun bindLikedListNavigator(impl: LikedListNavigatorImpl): LikedListNavigator
 }

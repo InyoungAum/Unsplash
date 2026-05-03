@@ -1,15 +1,15 @@
 package com.bc.unsplash.data.detail.mapper
 
+import com.bc.unsplash.common.domain.model.PhotoDetail
+import com.bc.unsplash.common.domain.model.PhotoDetailUrls
+import com.bc.unsplash.common.domain.model.PhotoDetailUser
+import com.bc.unsplash.common.domain.model.PhotoExif
+import com.bc.unsplash.common.domain.model.PhotoLocation
 import com.bc.unsplash.data.detail.dto.PhotoDetailDto
 import com.bc.unsplash.data.detail.dto.PhotoDetailUrlsDto
 import com.bc.unsplash.data.detail.dto.PhotoDetailUserDto
 import com.bc.unsplash.data.detail.dto.PhotoExifDto
 import com.bc.unsplash.data.detail.dto.PhotoLocationDto
-import com.bc.unsplash.domain.detail.model.PhotoDetail
-import com.bc.unsplash.domain.detail.model.PhotoDetailUrls
-import com.bc.unsplash.domain.detail.model.PhotoDetailUser
-import com.bc.unsplash.domain.detail.model.PhotoExif
-import com.bc.unsplash.domain.detail.model.PhotoLocation
 
 internal fun PhotoDetailDto.toDomain(): PhotoDetail = PhotoDetail(
     id = id,

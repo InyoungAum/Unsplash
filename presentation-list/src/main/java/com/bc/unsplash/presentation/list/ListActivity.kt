@@ -9,6 +9,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.bc.unsplash.presentation.detail.navigation.DetailNavigator
 import com.bc.unsplash.presentation.detail.navigation.DetailNavigatorQualifier
+import com.bc.unsplash.presentation.list.navigation.LikedListNavigator
+import com.bc.unsplash.presentation.list.navigation.LikedListNavigatorQualifier
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -19,6 +21,10 @@ class ListActivity : ComponentActivity() {
     @DetailNavigatorQualifier
     lateinit var detailNavigator: DetailNavigator
 
+    @Inject
+    @LikedListNavigatorQualifier
+    lateinit var likedListNavigator: LikedListNavigator
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
@@ -27,6 +33,9 @@ class ListActivity : ComponentActivity() {
                     ListScreen(
                         onPhotoClick = { id ->
                             detailNavigator.navigateToDetail(this@ListActivity, id)
+                        },
+                        onLikedListClick = {
+                            likedListNavigator.navigateToLikedList(this@ListActivity)
                         }
                     )
                 }

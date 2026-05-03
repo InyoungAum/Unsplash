@@ -42,6 +42,8 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":common-domain"))
+    implementation(project(":common-data"))
     implementation(project(":domain-list"))
     implementation(project(":data-list"))
     implementation(project(":presentation-list"))

@@ -1,0 +1,36 @@
+package com.bc.unsplash.common.data.repository
+
+import com.bc.unsplash.common.data.api.UnsplashDownloadApi
+import com.bc.unsplash.common.data.db.LikedPhotoDao
+import com.bc.unsplash.common.data.image.ImageDownloader
+import com.bc.unsplash.common.data.mapper.toLikedEntity
+import com.bc.unsplash.common.data.mapper.toLikedPhoto
+import com.bc.unsplash.common.domain.model.LikedPhoto
+import com.bc.unsplash.common.domain.model.PhotoDetail
+import com.bc.unsplash.common.domain.repository.LikedPhotoRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+
+internal class LikedPhotoRepositoryImpl @Inject constructor(
+    private val downloadApi: UnsplashDownloadApi,
+    private val dao: LikedPhotoDao,
+    private val imageDownloader: ImageDownloader
+) : LikedPhotoRepository {
+
+    override suspend fun like(detail: PhotoDetail) {
+        val downloadUrl = downloadApi.getDownloadLink(detail.id).url
+        val localPath = imageDownloader.download(downloadUrl, detail.id)
+        dao.insert(detail.toLikedEntity(localImagePath = localPath, likedAt = System.currentTimeMillis()))
+    }
+
+    override suspend fun unlike(id: String) {
+        dao.findById(id)?.let { imageDownloader.delete(it.localImagePath) }
+        dao.deleteById(id)
+    }
+
+    override fun observeIsLiked(id: String): Flow<Boolean> = dao.observeExists(id)
+
+    override fun observeLikedPhotos(): Flow<List<LikedPhoto>> =
+        dao.observeAll().map { list -> list.map { it.toLikedPhoto() } }
+}

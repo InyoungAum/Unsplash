@@ -5,6 +5,9 @@
         <activity
             android:name=".ListActivity"
             android:exported="false" />
+        <activity
+            android:name=".LikedListActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

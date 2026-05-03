@@ -1,4 +1,4 @@
-package com.bc.unsplash.data.detail.db
+package com.bc.unsplash.common.data.db
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -20,4 +20,7 @@ internal interface LikedPhotoDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM liked_photos WHERE id = :id)")
     fun observeExists(id: String): Flow<Boolean>
+
+    @Query("SELECT * FROM liked_photos ORDER BY likedAt DESC")
+    fun observeAll(): Flow<List<LikedPhotoEntity>>
 }

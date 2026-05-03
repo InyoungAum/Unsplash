@@ -1,6 +1,6 @@
 package com.bc.unsplash.domain.detail.usecase
 
-import com.bc.unsplash.domain.detail.model.PhotoDetail
+import com.bc.unsplash.common.domain.model.PhotoDetail
 import com.bc.unsplash.domain.detail.repository.PhotoDetailRepository
 import javax.inject.Inject
 

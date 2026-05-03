@@ -1,7 +1,8 @@
-package com.bc.unsplash.data.detail.mapper
+package com.bc.unsplash.common.data.mapper
 
-import com.bc.unsplash.data.detail.db.LikedPhotoEntity
-import com.bc.unsplash.domain.detail.model.PhotoDetail
+import com.bc.unsplash.common.data.db.LikedPhotoEntity
+import com.bc.unsplash.common.domain.model.LikedPhoto
+import com.bc.unsplash.common.domain.model.PhotoDetail
 
 internal fun PhotoDetail.toLikedEntity(localImagePath: String, likedAt: Long): LikedPhotoEntity =
     LikedPhotoEntity(
@@ -36,3 +37,13 @@ internal fun PhotoDetail.toLikedEntity(localImagePath: String, likedAt: Long): L
         tags = tags,
         likedAt = likedAt
     )
+
+internal fun LikedPhotoEntity.toLikedPhoto(): LikedPhoto = LikedPhoto(
+    id = id,
+    width = width,
+    height = height,
+    localImagePath = localImagePath,
+    regularUrl = regularUrl,
+    userName = userDisplayName,
+    likedAt = likedAt
+)

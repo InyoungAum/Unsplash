@@ -1,4 +1,4 @@
-package com.bc.unsplash.domain.detail.model
+package com.bc.unsplash.common.domain.model
 
 data class PhotoDetail(
     val id: String,

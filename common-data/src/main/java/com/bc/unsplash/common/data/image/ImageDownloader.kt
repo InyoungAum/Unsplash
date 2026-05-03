@@ -1,4 +1,4 @@
-package com.bc.unsplash.data.detail.image
+package com.bc.unsplash.common.data.image
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext

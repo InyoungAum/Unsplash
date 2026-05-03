@@ -28,6 +28,7 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":common-domain"))
     implementation(project(":domain-detail"))
 
     implementation(libs.androidx.lifecycle.runtime.compose)

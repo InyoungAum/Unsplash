@@ -1,4 +1,4 @@
-package com.bc.unsplash.data.detail.db
+package com.bc.unsplash.common.data.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase

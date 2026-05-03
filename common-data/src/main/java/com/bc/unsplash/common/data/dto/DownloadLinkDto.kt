@@ -1,4 +1,4 @@
-package com.bc.unsplash.data.detail.dto
+package com.bc.unsplash.common.data.dto
 
 import com.bc.unsplash.core.data.Dto
 import kotlinx.serialization.Serializable

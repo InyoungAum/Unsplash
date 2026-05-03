@@ -16,6 +16,5 @@ kotlin {
 }
 
 dependencies {
-    api(libs.javax.inject)
-    api(libs.kotlinx.coroutines.core)
+    api(project(":common-domain"))
 }

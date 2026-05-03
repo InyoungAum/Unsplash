@@ -3,11 +3,11 @@ package com.bc.unsplash.presentation.detail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bc.unsplash.domain.detail.model.PhotoDetail
+import com.bc.unsplash.common.domain.model.PhotoDetail
+import com.bc.unsplash.common.domain.usecase.LikePhotoUseCase
+import com.bc.unsplash.common.domain.usecase.ObserveIsLikedUseCase
+import com.bc.unsplash.common.domain.usecase.UnlikePhotoUseCase
 import com.bc.unsplash.domain.detail.usecase.GetPhotoDetailUseCase
-import com.bc.unsplash.domain.detail.usecase.LikePhotoUseCase
-import com.bc.unsplash.domain.detail.usecase.ObserveIsLikedUseCase
-import com.bc.unsplash.domain.detail.usecase.UnlikePhotoUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
