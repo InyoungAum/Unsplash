@@ -3,8 +3,9 @@ package com.bc.unsplash.data.list.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+
 @Serializable
-internal data class PhotoDto(
+data class PhotoDto(
     val id: String,
     val width: Int,
     val height: Int,
@@ -13,7 +14,7 @@ internal data class PhotoDto(
 )
 
 @Serializable
-internal data class PhotoUrlsDto(
+data class PhotoUrlsDto(
     val raw: String,
     val full: String,
     val regular: String,
@@ -22,7 +23,7 @@ internal data class PhotoUrlsDto(
 )
 
 @Serializable
-internal data class PhotoUserDto(
+data class PhotoUserDto(
     val id: String,
     val username: String,
     val name: String,
@@ -30,7 +31,7 @@ internal data class PhotoUserDto(
 )
 
 @Serializable
-internal data class ProfileImageDto(
+data class ProfileImageDto(
     val small: String? = null,
     val medium: String? = null,
     val large: String? = null
