@@ -47,6 +47,7 @@ internal fun DetailScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val isLiked by viewModel.isLiked.collectAsStateWithLifecycle()
+    val likeInFlight by viewModel.likeInFlight.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -62,7 +63,10 @@ internal fun DetailScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = viewModel::toggleLike) {
+                    IconButton(
+                        onClick = viewModel::toggleLike,
+                        enabled = !likeInFlight && state is DetailUiState.Success
+                    ) {
                         Icon(
                             imageVector = if (isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                             contentDescription = if (isLiked) "Unlike" else "Like",
