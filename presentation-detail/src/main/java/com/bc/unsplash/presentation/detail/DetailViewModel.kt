@@ -30,8 +30,8 @@ internal class DetailViewModel @Inject constructor(
     observeIsLikedUseCase: ObserveIsLikedUseCase
 ) : ViewModel() {
 
-    private val photoId: String = checkNotNull(savedStateHandle[DetailActivity.EXTRA_PHOTO_ID]) {
-        "DetailActivity must be started with EXTRA_PHOTO_ID"
+    private val photoId: String = checkNotNull(savedStateHandle[DETAIL_ARG_PHOTO_ID]) {
+        "DetailRoute requires '$DETAIL_ARG_PHOTO_ID' navigation argument"
     }
 
     private val _content = MutableStateFlow<DetailUiState.Content>(DetailUiState.Content.Loading)
