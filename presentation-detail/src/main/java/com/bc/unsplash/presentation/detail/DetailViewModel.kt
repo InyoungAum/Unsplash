@@ -9,12 +9,16 @@ import com.bc.unsplash.common.domain.usecase.ObserveIsLikedUseCase
 import com.bc.unsplash.common.domain.usecase.UnlikePhotoUseCase
 import com.bc.unsplash.domain.detail.usecase.GetPhotoDetailUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.io.IOException
 import javax.inject.Inject
 
 internal data class DetailUiState(
@@ -27,6 +31,10 @@ internal data class DetailUiState(
         data class Success(val photo: PhotoDetail) : Content
         data class Error(val message: String?) : Content
     }
+}
+
+internal sealed interface DetailUiEvent {
+    data object NetworkError : DetailUiEvent
 }
 
 @HiltViewModel
@@ -53,6 +61,9 @@ internal class DetailViewModel @Inject constructor(
         DetailUiState(content = content, isLiked = isLiked, likeInFlight = inFlight)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DetailUiState())
 
+    private val _events = Channel<DetailUiEvent>(Channel.BUFFERED)
+    val events: Flow<DetailUiEvent> = _events.receiveAsFlow()
+
     init {
         load()
     }
@@ -73,8 +84,10 @@ internal class DetailViewModel @Inject constructor(
                 } else {
                     likePhotoUseCase(current.photo)
                 }
+            } catch (_: IOException) {
+                _events.send(DetailUiEvent.NetworkError)
             } catch (_: Exception) {
-                // Swallow for now; UI keeps prior state since DB flow drives isLiked
+                // Other errors silently ignored; DB flow keeps isLiked correct
             } finally {
                 _likeInFlight.value = false
             }

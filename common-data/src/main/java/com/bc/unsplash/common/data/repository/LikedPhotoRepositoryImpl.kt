@@ -5,6 +5,7 @@ import com.bc.unsplash.common.data.db.LikedPhotoDao
 import com.bc.unsplash.common.data.image.ImageDownloader
 import com.bc.unsplash.common.data.mapper.toLikedEntity
 import com.bc.unsplash.common.data.mapper.toLikedPhoto
+import com.bc.unsplash.common.data.mapper.toPhotoDetail
 import com.bc.unsplash.common.domain.model.LikedPhoto
 import com.bc.unsplash.common.domain.model.PhotoDetail
 import com.bc.unsplash.common.domain.repository.LikedPhotoRepository
@@ -28,6 +29,9 @@ internal class LikedPhotoRepositoryImpl @Inject constructor(
         dao.findById(id)?.let { imageDownloader.delete(it.localImagePath) }
         dao.deleteById(id)
     }
+
+    override suspend fun getLikedDetail(id: String): PhotoDetail? =
+        dao.findById(id)?.toPhotoDetail()
 
     override fun observeIsLiked(id: String): Flow<Boolean> = dao.observeExists(id)
 
