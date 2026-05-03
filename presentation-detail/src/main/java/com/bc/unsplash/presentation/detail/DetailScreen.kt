@@ -34,12 +34,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.bc.unsplash.common.domain.error.DomainError
 import com.bc.unsplash.common.domain.model.PhotoDetail
 import com.bc.unsplash.common.domain.model.PhotoExif
 import com.bc.unsplash.common.domain.model.PhotoLocation
+import com.bc.unsplash.common.presentation.R
+import com.bc.unsplash.common.presentation.error.domainErrorText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,11 +55,12 @@ internal fun DetailScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
+    val networkErrorMessage = stringResource(R.string.error_network)
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
                 DetailUiEvent.NetworkError ->
-                    Toast.makeText(context, "일시적인 네트워크 오류", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, networkErrorMessage, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -104,7 +109,7 @@ internal fun DetailScreen(
             when (val content = state.content) {
                 DetailUiState.Content.Loading -> CenteredProgress()
                 is DetailUiState.Content.Error -> ErrorContent(
-                    message = content.message,
+                    error = content.error,
                     onRetry = { handleAction(DetailUiAction.Retry) }
                 )
                 is DetailUiState.Content.Success -> DetailContent(photo = content.photo)
@@ -204,7 +209,7 @@ private fun CenteredProgress() {
 }
 
 @Composable
-private fun ErrorContent(message: String?, onRetry: () -> Unit) {
+private fun ErrorContent(error: DomainError, onRetry: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -212,8 +217,8 @@ private fun ErrorContent(message: String?, onRetry: () -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = message ?: "Failed to load")
+        Text(text = domainErrorText(error))
         Spacer(modifier = Modifier.height(8.dp))
-        Button(onClick = onRetry) { Text("Retry") }
+        Button(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
     }
 }

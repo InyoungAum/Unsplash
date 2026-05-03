@@ -3,6 +3,7 @@ package com.bc.unsplash.presentation.detail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bc.unsplash.common.domain.error.toDomainError
 import com.bc.unsplash.common.domain.usecase.LikePhotoUseCase
 import com.bc.unsplash.common.domain.usecase.ObserveIsLikedUseCase
 import com.bc.unsplash.common.domain.usecase.UnlikePhotoUseCase
@@ -83,7 +84,7 @@ internal class DetailViewModel @Inject constructor(
             _content.value = try {
                 DetailUiState.Content.Success(getPhotoDetailUseCase(photoId))
             } catch (e: Exception) {
-                DetailUiState.Content.Error(e.message)
+                DetailUiState.Content.Error(e.toDomainError())
             }
         }
     }

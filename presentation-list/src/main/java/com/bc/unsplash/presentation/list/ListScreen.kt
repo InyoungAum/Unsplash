@@ -25,7 +25,9 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
+import com.bc.unsplash.common.domain.error.toDomainError
 import com.bc.unsplash.common.presentation.component.PhotoListItem
+import com.bc.unsplash.common.presentation.error.domainErrorText
 import com.bc.unsplash.common.presentation.model.PhotoListItemUiModel
 import com.bc.unsplash.domain.list.model.Photo
 
@@ -73,13 +75,13 @@ internal fun ListScreen(
 
             when (val appendState = photos.loadState.append) {
                 is LoadState.Loading -> item { LoadingItem() }
-                is LoadState.Error -> item { ErrorItem(message = appendState.error.message) }
+                is LoadState.Error -> item { ErrorItem(error = appendState.error) }
                 else -> Unit
             }
 
             when (val refreshState = photos.loadState.refresh) {
                 is LoadState.Loading -> item { LoadingItem() }
-                is LoadState.Error -> item { ErrorItem(message = refreshState.error.message) }
+                is LoadState.Error -> item { ErrorItem(error = refreshState.error) }
                 else -> Unit
             }
         }
@@ -109,13 +111,13 @@ private fun LoadingItem() {
 }
 
 @Composable
-private fun ErrorItem(message: String?) {
+private fun ErrorItem(error: Throwable) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(text = message ?: "Failed to load")
+        Text(text = domainErrorText(error.toDomainError()))
     }
 }
