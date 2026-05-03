@@ -19,7 +19,14 @@ class DetailActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    DetailScreen(onBack = ::finish)
+                    DetailScreen(
+                        onAction = { action ->
+                            when (action) {
+                                DetailUiAction.Back -> finish()
+                                else -> Unit
+                            }
+                        }
+                    )
                 }
             }
         }

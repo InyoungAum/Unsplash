@@ -25,8 +25,7 @@ import com.bc.unsplash.common.presentation.mapper.toListItem
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LikedListScreen(
-    onBack: () -> Unit,
-    onPhotoClick: (String) -> Unit,
+    onAction: (LikedListUiAction) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: LikedListViewModel = hiltViewModel()
 ) {
@@ -38,7 +37,7 @@ internal fun LikedListScreen(
             TopAppBar(
                 title = { Text("Liked") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = { onAction(LikedListUiAction.Back) }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back"
@@ -66,7 +65,7 @@ internal fun LikedListScreen(
                 items(items = photos, key = { it.id }) { photo ->
                     PhotoListItem(
                         item = photo.toListItem(),
-                        onClick = { onPhotoClick(photo.id) }
+                        onClick = { onAction(LikedListUiAction.PhotoClick(photo.id)) }
                     )
                 }
             }

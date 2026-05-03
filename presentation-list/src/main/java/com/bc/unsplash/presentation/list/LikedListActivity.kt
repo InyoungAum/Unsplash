@@ -27,9 +27,12 @@ class LikedListActivity : ComponentActivity() {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LikedListScreen(
-                        onBack = ::finish,
-                        onPhotoClick = { id ->
-                            detailNavigator.navigateToDetail(this@LikedListActivity, id)
+                        onAction = { action ->
+                            when (action) {
+                                LikedListUiAction.Back -> finish()
+                                is LikedListUiAction.PhotoClick ->
+                                    detailNavigator.navigateToDetail(this@LikedListActivity, action.id)
+                            }
                         }
                     )
                 }

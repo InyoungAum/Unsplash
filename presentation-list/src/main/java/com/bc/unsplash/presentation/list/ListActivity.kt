@@ -31,11 +31,13 @@ class ListActivity : ComponentActivity() {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     ListScreen(
-                        onPhotoClick = { id ->
-                            detailNavigator.navigateToDetail(this@ListActivity, id)
-                        },
-                        onLikedListClick = {
-                            likedListNavigator.navigateToLikedList(this@ListActivity)
+                        onAction = { action ->
+                            when (action) {
+                                is ListUiAction.PhotoClick ->
+                                    detailNavigator.navigateToDetail(this@ListActivity, action.id)
+                                ListUiAction.LikedListClick ->
+                                    likedListNavigator.navigateToLikedList(this@ListActivity)
+                            }
                         }
                     )
                 }

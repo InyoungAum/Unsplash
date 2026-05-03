@@ -32,8 +32,7 @@ import com.bc.unsplash.domain.list.model.Photo
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ListScreen(
-    onPhotoClick: (String) -> Unit,
-    onLikedListClick: () -> Unit,
+    onAction: (ListUiAction) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ListViewModel = hiltViewModel()
 ) {
@@ -46,7 +45,7 @@ internal fun ListScreen(
             TopAppBar(
                 title = { Text("Photos") },
                 actions = {
-                    IconButton(onClick = onLikedListClick) {
+                    IconButton(onClick = { onAction(ListUiAction.LikedListClick) }) {
                         Icon(
                             imageVector = Icons.Filled.Favorite,
                             contentDescription = "Liked photos"
@@ -68,7 +67,7 @@ internal fun ListScreen(
                 val photo = photos[index] ?: return@items
                 PhotoListItem(
                     item = photo.toListItem(isLiked = photo.id in likedIds),
-                    onClick = { onPhotoClick(photo.id) }
+                    onClick = { onAction(ListUiAction.PhotoClick(photo.id)) }
                 )
             }
 

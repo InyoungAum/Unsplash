@@ -37,6 +37,12 @@ internal sealed interface DetailUiEvent {
     data object NetworkError : DetailUiEvent
 }
 
+internal sealed interface DetailUiAction {
+    data object Back : DetailUiAction
+    data object ToggleLike : DetailUiAction
+    data object Retry : DetailUiAction
+}
+
 @HiltViewModel
 internal class DetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,

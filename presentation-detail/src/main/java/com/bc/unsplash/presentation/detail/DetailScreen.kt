@@ -44,7 +44,7 @@ import com.bc.unsplash.common.domain.model.PhotoLocation
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DetailScreen(
-    onBack: () -> Unit,
+    onAction: (DetailUiAction) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = hiltViewModel()
 ) {
@@ -60,13 +60,21 @@ internal fun DetailScreen(
         }
     }
 
+    val handleAction: (DetailUiAction) -> Unit = { action ->
+        when (action) {
+            DetailUiAction.Back -> onAction(action)
+            DetailUiAction.ToggleLike -> viewModel.toggleLike()
+            DetailUiAction.Retry -> viewModel.retry()
+        }
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
                 title = {},
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = { handleAction(DetailUiAction.Back) }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back"
@@ -75,7 +83,7 @@ internal fun DetailScreen(
                 },
                 actions = {
                     IconButton(
-                        onClick = viewModel::toggleLike,
+                        onClick = { handleAction(DetailUiAction.ToggleLike) },
                         enabled = !state.likeInFlight && state.content is DetailUiState.Content.Success
                     ) {
                         Icon(
@@ -95,7 +103,10 @@ internal fun DetailScreen(
         ) {
             when (val content = state.content) {
                 DetailUiState.Content.Loading -> CenteredProgress()
-                is DetailUiState.Content.Error -> ErrorContent(message = content.message, onRetry = viewModel::retry)
+                is DetailUiState.Content.Error -> ErrorContent(
+                    message = content.message,
+                    onRetry = { handleAction(DetailUiAction.Retry) }
+                )
                 is DetailUiState.Content.Success -> DetailContent(photo = content.photo)
             }
         }
