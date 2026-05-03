@@ -1,6 +1,5 @@
 package com.bc.unsplash.presentation.list.navigation
 
-import com.bc.unsplash.core.navigation.Navigator
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -11,5 +10,5 @@ import dagger.hilt.components.SingletonComponent
 internal abstract class ListNavigationModule {
     @Binds
     @ListNavigatorQualifier
-    abstract fun bindListNavigator(impl: ListNavigator): Navigator
+    abstract fun bindListNavigator(impl: ListNavigatorImpl): ListNavigator
 }

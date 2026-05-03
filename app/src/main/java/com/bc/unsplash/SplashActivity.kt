@@ -11,7 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.bc.unsplash.core.navigation.Navigator
+import com.bc.unsplash.presentation.list.navigation.ListNavigator
 import com.bc.unsplash.presentation.list.navigation.ListNavigatorQualifier
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -22,7 +22,7 @@ class SplashActivity : ComponentActivity() {
 
     @Inject
     @ListNavigatorQualifier
-    lateinit var listNavigator: Navigator
+    lateinit var listNavigator: ListNavigator
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,7 +37,7 @@ class SplashActivity : ComponentActivity() {
                     }
                     LaunchedEffect(Unit) {
                         delay(800)
-                        listNavigator.navigate(this@SplashActivity)
+                        listNavigator.navigateToList(this@SplashActivity)
                         finish()
                     }
                 }
