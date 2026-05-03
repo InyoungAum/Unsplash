@@ -31,12 +31,19 @@ internal class DetailViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
 
+    private val _isLiked = MutableStateFlow(false)
+    val isLiked: StateFlow<Boolean> = _isLiked.asStateFlow()
+
     init {
         load()
     }
 
     fun retry() {
         load()
+    }
+
+    fun toggleLike() {
+        _isLiked.value = !_isLiked.value
     }
 
     private fun load() {
