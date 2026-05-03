@@ -1,6 +1,7 @@
 package com.bc.unsplash.common.data.image
 
 import android.content.Context
+import com.bc.unsplash.core.network.di.PlainOkHttpClient
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -12,7 +13,7 @@ import javax.inject.Inject
 
 internal class ImageDownloader @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val okHttpClient: OkHttpClient
+    @PlainOkHttpClient private val okHttpClient: OkHttpClient
 ) {
 
     suspend fun download(url: String, photoId: String): String = withContext(Dispatchers.IO) {

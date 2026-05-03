@@ -27,16 +27,8 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder()
-        .addInterceptor { chain ->
-            val request = chain.request().newBuilder()
-                .addHeader(
-                    NetworkConstants.AUTH_HEADER,
-                    "${NetworkConstants.AUTH_PREFIX} ${BuildConfig.UNSPLASH_ACCESS_KEY}"
-                )
-                .build()
-            chain.proceed(request)
-        }
+    @PlainOkHttpClient
+    fun providePlainOkHttpClient(): OkHttpClient = OkHttpClient.Builder()
         .addInterceptor(
             HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.BASIC
@@ -46,7 +38,27 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(client: OkHttpClient, json: Json): Retrofit =
+    @AuthOkHttpClient
+    fun provideAuthOkHttpClient(
+        @PlainOkHttpClient plain: OkHttpClient
+    ): OkHttpClient = plain.newBuilder()
+        .addInterceptor { chain ->
+            val request = chain.request().newBuilder()
+                .addHeader(
+                    NetworkConstants.AUTH_HEADER,
+                    "${NetworkConstants.AUTH_PREFIX} ${BuildConfig.UNSPLASH_ACCESS_KEY}"
+                )
+                .build()
+            chain.proceed(request)
+        }
+        .build()
+
+    @Provides
+    @Singleton
+    fun provideRetrofit(
+        @AuthOkHttpClient client: OkHttpClient,
+        json: Json
+    ): Retrofit =
         Retrofit.Builder()
             .baseUrl(NetworkConstants.BASE_URL)
             .client(client)
