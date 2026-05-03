@@ -3,7 +3,6 @@ package com.bc.unsplash.presentation.detail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bc.unsplash.common.domain.model.PhotoDetail
 import com.bc.unsplash.common.domain.usecase.LikePhotoUseCase
 import com.bc.unsplash.common.domain.usecase.ObserveIsLikedUseCase
 import com.bc.unsplash.common.domain.usecase.UnlikePhotoUseCase
@@ -20,28 +19,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.IOException
 import javax.inject.Inject
-
-internal data class DetailUiState(
-    val content: Content = Content.Loading,
-    val isLiked: Boolean = false,
-    val likeInFlight: Boolean = false
-) {
-    sealed interface Content {
-        data object Loading : Content
-        data class Success(val photo: PhotoDetail) : Content
-        data class Error(val message: String?) : Content
-    }
-}
-
-internal sealed interface DetailUiEvent {
-    data object NetworkError : DetailUiEvent
-}
-
-internal sealed interface DetailUiAction {
-    data object Back : DetailUiAction
-    data object ToggleLike : DetailUiAction
-    data object Retry : DetailUiAction
-}
 
 @HiltViewModel
 internal class DetailViewModel @Inject constructor(

@@ -14,11 +14,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
-internal sealed interface ListUiAction {
-    data class PhotoClick(val id: String) : ListUiAction
-    data object LikedListClick : ListUiAction
-}
-
 @HiltViewModel
 internal class ListViewModel @Inject constructor(
     getPhotosUseCase: GetPhotosUseCase,
