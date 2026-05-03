@@ -9,4 +9,5 @@ interface LikedPhotoRepository {
     suspend fun unlike(id: String)
     fun observeIsLiked(id: String): Flow<Boolean>
     fun observeLikedPhotos(): Flow<List<LikedPhoto>>
+    fun observeLikedIds(): Flow<Set<String>>
 }

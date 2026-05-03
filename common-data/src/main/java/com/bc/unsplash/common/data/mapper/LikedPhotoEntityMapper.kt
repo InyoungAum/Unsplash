@@ -44,6 +44,7 @@ internal fun LikedPhotoEntity.toLikedPhoto(): LikedPhoto = LikedPhoto(
     height = height,
     localImagePath = localImagePath,
     regularUrl = regularUrl,
+    description = description,
     userName = userDisplayName,
     likedAt = likedAt
 )

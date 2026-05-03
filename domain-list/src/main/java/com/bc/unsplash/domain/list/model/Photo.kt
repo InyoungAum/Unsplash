@@ -4,6 +4,7 @@ data class Photo(
     val id: String,
     val width: Int,
     val height: Int,
+    val description: String?,
     val urls: PhotoUrls,
     val user: PhotoUser
 )

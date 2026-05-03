@@ -10,6 +10,8 @@ data class PhotoDto(
     val id: String,
     val width: Int,
     val height: Int,
+    val description: String? = null,
+    @SerialName("alt_description") val altDescription: String? = null,
     val urls: PhotoUrlsDto,
     val user: PhotoUserDto
 ) : Dto

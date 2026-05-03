@@ -23,4 +23,7 @@ internal interface LikedPhotoDao {
 
     @Query("SELECT * FROM liked_photos ORDER BY likedAt DESC")
     fun observeAll(): Flow<List<LikedPhotoEntity>>
+
+    @Query("SELECT id FROM liked_photos")
+    fun observeAllIds(): Flow<List<String>>
 }

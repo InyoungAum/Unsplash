@@ -11,6 +11,7 @@ internal fun PhotoDto.toDomain(): Photo = Photo(
     id = id,
     width = width,
     height = height,
+    description = description ?: altDescription,
     urls = urls.toDomain(),
     user = user.toDomain()
 )

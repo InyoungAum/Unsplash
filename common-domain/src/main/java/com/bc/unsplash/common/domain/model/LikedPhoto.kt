@@ -6,6 +6,7 @@ data class LikedPhoto(
     val height: Int,
     val localImagePath: String,
     val regularUrl: String,
+    val description: String?,
     val userName: String,
     val likedAt: Long
 )

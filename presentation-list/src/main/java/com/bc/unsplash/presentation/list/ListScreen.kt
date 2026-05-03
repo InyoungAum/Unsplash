@@ -1,13 +1,10 @@
 package com.bc.unsplash.presentation.list
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.CircularProgressIndicator
@@ -18,15 +15,18 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
-import coil3.compose.AsyncImage
+import com.bc.unsplash.common.presentation.component.PhotoListItem
+import com.bc.unsplash.common.presentation.model.PhotoListItemUiModel
 import com.bc.unsplash.domain.list.model.Photo
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,6 +38,7 @@ internal fun ListScreen(
     viewModel: ListViewModel = hiltViewModel()
 ) {
     val photos: LazyPagingItems<Photo> = viewModel.photos.collectAsLazyPagingItems()
+    val likedIds by viewModel.likedIds.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -65,7 +66,10 @@ internal fun ListScreen(
                 key = photos.itemKey { it.id }
             ) { index ->
                 val photo = photos[index] ?: return@items
-                PhotoItem(photo = photo, onClick = { onPhotoClick(photo.id) })
+                PhotoListItem(
+                    item = photo.toListItem(isLiked = photo.id in likedIds),
+                    onClick = { onPhotoClick(photo.id) }
+                )
             }
 
             when (val appendState = photos.loadState.append) {
@@ -83,18 +87,15 @@ internal fun ListScreen(
     }
 }
 
-@Composable
-private fun PhotoItem(photo: Photo, onClick: () -> Unit) {
-    val ratio = (photo.width.toFloat() / photo.height.toFloat()).coerceAtLeast(0.1f)
-    AsyncImage(
-        model = photo.urls.regular,
-        contentDescription = photo.user.name,
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(ratio)
-            .clickable(onClick = onClick)
-    )
-}
+private fun Photo.toListItem(isLiked: Boolean): PhotoListItemUiModel = PhotoListItemUiModel(
+    id = id,
+    imageModel = urls.regular,
+    width = width,
+    height = height,
+    description = description,
+    authorName = user.name,
+    isLiked = isLiked
+)
 
 @Composable
 private fun LoadingItem() {

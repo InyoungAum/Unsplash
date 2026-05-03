@@ -33,4 +33,7 @@ internal class LikedPhotoRepositoryImpl @Inject constructor(
 
     override fun observeLikedPhotos(): Flow<List<LikedPhoto>> =
         dao.observeAll().map { list -> list.map { it.toLikedPhoto() } }
+
+    override fun observeLikedIds(): Flow<Set<String>> =
+        dao.observeAllIds().map { it.toSet() }
 }
