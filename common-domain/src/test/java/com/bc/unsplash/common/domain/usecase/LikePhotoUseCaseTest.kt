@@ -8,8 +8,6 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
 
@@ -26,19 +24,14 @@ class LikePhotoUseCaseTest {
         coVerify(exactly = 1) { repository.like(detail) }
     }
 
-    @Test
+    @Test(expected = IOException::class)
     fun `failure propagates repository exception`() = runTest {
         val repository = mockk<LikedPhotoRepository> {
             coEvery { like(any()) } throws IOException("disk")
         }
         val useCase = LikePhotoUseCase(repository)
 
-        try {
-            useCase(photoDetail("p1"))
-            fail("expected IOException")
-        } catch (e: IOException) {
-            assertTrue(true)
-        }
+        useCase(photoDetail("p1"))
     }
 
     private fun photoDetail(id: String) = PhotoDetail(

@@ -38,10 +38,18 @@ class LikedListViewModelTest {
         val viewModel = LikedListViewModel(ObserveLikedPhotosUseCase(repository))
 
         viewModel.likedPhotos.test {
-            var latest = awaitItem()
-            while (latest.isEmpty()) latest = awaitItem()
+            val latest = awaitUntil { it.isNotEmpty() }
             assertEquals(listOf(photo), latest)
             cancelAndIgnoreRemainingEvents()
         }
+    }
+}
+
+private suspend fun <T> app.cash.turbine.ReceiveTurbine<T>.awaitUntil(
+    predicate: (T) -> Boolean
+): T {
+    while (true) {
+        val item = awaitItem()
+        if (predicate(item)) return item
     }
 }

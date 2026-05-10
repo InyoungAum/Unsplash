@@ -9,8 +9,6 @@ import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
 
@@ -32,7 +30,7 @@ class GetPhotoDetailUseCaseTest {
         assertEquals(expected, actual)
     }
 
-    @Test
+    @Test(expected = IOException::class)
     fun `failure rethrows when remote fails and no cache`() = runTest {
         val remote = mockk<PhotoDetailRepository> {
             coEvery { getPhotoDetail(any()) } throws IOException("network")
@@ -42,12 +40,7 @@ class GetPhotoDetailUseCaseTest {
         }
         val useCase = GetPhotoDetailUseCase(remote, liked)
 
-        try {
-            useCase("p1")
-            fail("expected IOException")
-        } catch (e: IOException) {
-            assertTrue(true)
-        }
+        useCase("p1")
     }
 
     private fun photoDetail(id: String) = PhotoDetail(
